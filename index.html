@@ -1,327 +1,125 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Abdulrahman Al Odat</title>
-
-    <!-- box icons -->
-    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
-
-    <!-- custom css -->
-    <link rel="stylesheet" href="css/style.css" />
-  </head>
-
-  <body>
-    <!-- header design -->
-    <header class = "header"> 
-      <a href="#" class="logo">Portfolio</a>
-
-      <i class='bx bx-menu' id="menu-icon"></i>
-
-      <nav class="navbar">
-        <a href="#home" class="active">Home</a>
-        <a href="#about">About</a>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Abdulrahman Al Odat is a UBC computer science student in Vancouver building mobile apps, automation, and applied ML.">
+  <meta name="theme-color" content="#0b1013">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Abdulrahman Al Odat | Software Engineering Portfolio">
+  <meta property="og:description" content="Selected projects and experience in mobile software, automation, and applied ML.">
+  <title>Abdulrahman Al Odat | Software Engineering Portfolio</title>
+  <link rel="stylesheet" href="portfolio.css">
+  <script src="spiral.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="sky" aria-hidden="true"><canvas id="field"></canvas></div>
+  <button id="motion" class="motion" type="button" hidden>Pause motion</button>
+  <header class="site-header" id="top">
+    <div class="wrap bar">
+      <a class="identity" href="#top">
+        <svg width="38" height="32" viewBox="0 0 38 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <g transform="rotate(-24 19 16)"><circle cx="19" cy="16" r="10.6"/><path d="M8 12.9C-17 19 34 23 38 16Q38 14 30 13" transform="translate(1 0) scale(.95 1)"/><circle cx="31" cy="6" r="1.8" fill="currentColor" stroke="none"/></g>
+        </svg>Abdulrahman Al Odat</a>
+      <nav aria-label="Main navigation">
+        <a href="#work">Work</a>
         <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#portfolio">Portfolio</a>
         <a href="#contact">Contact</a>
       </nav>
-    </header>
-    <!-- home section design -->
-
-    <section class="home" id="home">
-      <div class="home-content">
-        <div class="drop-down-text">
-          <span>H</span><span>e</span><span>l</span><span>l</span><span>o</span>
-          <span>&nbsp;</span>
-          <span>a</span><span>n</span><span>d</span>
-          <span>&nbsp;</span>
-          <span>w</span><span>e</span><span>l</span><span>c</span><span>o</span><span>m</span><span>e</span>
-          <span>&nbsp;</span>
-          <span>t</span><span>o</span>
-          <span>&nbsp;</span>
-          <span>m</span><span>y</span>
-          <span>&nbsp;</span>
-          <span>p</span><span>o</span><span>r</span><span>t</span><span>f</span><span>o</span><span>l</span><span>i</span><span>o</span>
-        </div>
-        <h1>Abdulrahman Al Odat</h1>
-        <h3>And I'm a <span class = "multiple-text"></span></h3>
-        <p>In here you will have the chance to get to know the highlights of my career, accedemic and personal achievements, and extracurriculars </p>
-        <div class="social-media">
-          <a href="https://www.facebook.com/1abdulrahman.odat" target="_blank"><i class='bx bxl-facebook'></i></a>
-          <a href="https://www.instagram.com/abduliiz/" target="_blank"><i class='bx bxl-instagram' ></i></a>
-          <a href="https://github.com/Abduliiz" target="_blank"><i class='bx bxl-github' ></i></a>
-          <a href="https://www.linkedin.com/in/alodat-abdulrahman" target="_blank"><i class='bx bxl-linkedin' ></i></a>
-        </div>
-        <a href="assets/Abdulrahman_Resume.pdf" download="Abdulrahman_Resume" target="_blank" class="btn">Download CV</a>
-
-      </div>
-
-
-      <div class="home-img">
-        <img src="images/home-removebg-preview.png" alt="">
-      </div>
-        
-
-
-    </section>
-
-    <!-- about section design -->
-
-    <section class="about" id="about">
-      <div class="about-img">
-        <img src="images/aboutme-removebg-preview.png" alt="">
-      </div>
-
-      <div class="about-content">
-        <h2 class="heading">About <span>Me</span></h2>
-        <h3>Software Engineer, Data Scientist, and Community Leader</h3>
-        <p>I am currently a Computer Science student specializing in building scalable, high-performance applications. I have a proven record of delivering <span2>AI-powered tools</span2>, <span2>cross-platform apps</span2>, and <span2>automation pipelines</span2> that reduce operational costs by up to <span2>93%</span2>. I'm experienced in leading end-to-end software projects from requirements gathering to deployment in agile teams and independent environments.<br><br>
-        
-        My technical expertise spans multiple languages including <span2>Java</span2>, <span2>Python</span2>, <span2>C++</span2>, <span2>Swift</span2>, <span2>JavaScript</span2>, and <span2>Dart (Flutter)</span2>. I work with modern technologies like <span2>AWS Lambda</span2>, <span2>Firebase</span2>, <span2>RESTful APIs</span2>, and have deep knowledge of <span2>data structures</span2>, <span2>algorithms</span2>, and <span2>machine learning</span2>.<br><br> 
-
-          I have had a deep love for mathematics since high school, where it was a subject I excelled in. My passion naturally expanded into software development, driven by curiosity and the excitement of turning ideas into reality. With code and design, I realized I could create anything I could imagine, bringing projects to life in ways that once seemed impossible.<br><br>          
-
-        <span id="moreText1" style = "display: none;" class="hiddentext">I have been an active member of my community since I was in elementary school. I volunteered every time my school hosted an event for our community members, and I helped run children’s soccer programs. However, I soon realized that it was important to specifically focus on underserved communities. This is why I devoted my time to helping local children, homeless people, and fellow refugees. <br><br>
-          As I grew older I noticed that many children made poor choices, and due to economic pressures, many of their parents were busy working and thus unable to provide guidance. I  realized that it is important to have programs that focus on guiding children’s intellectual and spiritual development to ensure they develop qualities that they may not gain in absent homes. My friends and I created a community youth group with this goal in mind. In the group, we discussed the unique struggles faced by adolescents, how to make good choices, and planned service projects that helped them improve their community. For example, in one of our discussions, the youth noticed that there was a lot of garbage in the neighbourhood and so they planned a community clean-up and put up garbage cans. <br><br>
-          After seeing the growing homelessness crisis in Vancouver's Downtown Eastside, I did some research and joined the Muslim Care Center, a non-profit organization that connects the homeless population to resources such as food, clothing, and toiletries. I have volunteered with this organization for over a year and helped organize food deliveries. I helped gather volunteers to help make and deliver food. In the winter, we also organized clothing drives. <br><br>
-          Helping the youth in the community, and the homeless population allowed me to reflect on the hardships my family faced as refugees. It was significantly hard for me and my family to find resources to help us adjust and feel welcomed in Canada. In response, with a team of friends, we created WelcomeToVan.ca, a website to help newcomers in Vancouver easily find resources about learning English, finding housing, accessing healthcare services, and youth programs. We are also planning community gatherings as well to help with possible language barriers and connect refugees to create a web of support. <br><br>
-          Although the pandemic put a roadblock in my regular volunteering activities, I took the time in lockdown to think of ways to adapt to my new circumstances. Many people lost their jobs and many families in my neighbourhood could not afford to purchase groceries and household necessities. I worked with one of my teachers to develop and grow a local food bank since there was an increasing strain on the city food bank. I contacted local grocery stores to get food donations, spoke with my friends, and asked for their help in unloading and packaging the food donations for easy pickup. 
-          When first starting, I did not anticipate the impact my efforts would have, but through volunteering, I have learned that I can positively impact my community which in turn inspires me to do more. 
-          </span>
-        </p>
-        <a href="#about" onclick="toggleReadMore('moreText1', this)" class="btn">Read More</a>
-      </div>
-    </section>
-
-    <!-- Professional Experience section design -->
-    <section class="experience" id="experience">
-      <h2 class="heading">Professional <span>Experience</span></h2>
-      <div class="experience-container">
-        
-        <div class="experience-box">
-          <div class="experience-info">
-            <h4>Software Engineering Intern</h4>
-            <h5>Encepta — Hybrid | Vancouver, BC</h5>
-            <p class="date">Sept. 2024 - Apr. 2025</p>
-          </div>
-          <div class="experience-details">
-            <p>• Developed <span2>AI-driven image validation tools</span2> within a cross-functional team, automating infrastructure inspections and reducing manual review time by <span2>93%</span2></p>
-            <p>• Led project kickoff meetings to gather requirements and ensure alignment with stakeholder objectives</p>
-            <p>• Built <span2>automation pipelines using Python</span2> that reduced monthly manual effort from <span2>40 hours to ~30 minutes</span2></p>
-            <p>• Implemented automated backup workflows using <span2>AWS Lambda and S3</span2>, ensuring redundant storage and minimizing risk of data loss</p>
-            <p>• Hosted post-development walkthroughs to demo tools, train end-users, and ensure smooth adoption across teams</p>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="hero" aria-labelledby="intro">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <h1 id="intro">Abdulrahman<br>Al Odat</h1>
+          <p>UBC computer science student building mobile apps, automation, and applied ML.</p>
+          <div class="hero-actions">
+            <a class="button" href="#salatak">View projects <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6"/></svg></a>
+            <a class="text-link" aria-label="Résumé (PDF)" href="assets/Abdulrahman-Al-Odat-Resume.pdf">Résumé <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
           </div>
         </div>
-
-        <div class="experience-box">
-          <div class="experience-info">
-            <h4>Quality Assurance and Data Analysis</h4>
-            <h5>TD Friends of the Environment Foundation — Remote</h5>
-            <p class="date">May 2023 - Aug. 2023</p>
-          </div>
-          <div class="experience-details">
-            <p>• Tested and reported <span2>40+ bugs</span2> for the TD Tree Days website under tight deadlines, improving overall functionality</p>
-            <p>• Produced <span2>2-4 weekly data reports and visualizations</span2> in Microsoft Excel to support informed decision-making and strengthen team communication</p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Projects section design -->
-    <section class="projects" id = "projects">
-      <h2 class="heading">My <span>Projects</span></h2>
-      <div class="projects-container">
-
-        <div class="projects-box">
-          <i class='bx bx-mobile-alt'></i>
-          <h3>Cross-Platform Mobile Development</h3>
-          <p><span2>Salatak</span2> - A faith-based utility app built with <span2>Flutter</span2> for iOS and Android. Features GPS-based prayer times, Qibla compass, in-app Quran reader, and localization for English and Arabic. Integrated <span2>Firebase</span2> for analytics and implemented caching to improve load times by over <span2>80%</span2>. Successfully published on the App Store.</p>
-          <a href="https://apps.apple.com/us/app/salatak-addless-prayer-times/id6743453263?platform=iphone" target="_blank" class="btn">View App</a>
-        </div>
-
-        <div class="projects-box">
-          <i class='bx bx-brain'></i>
-          <h3>Machine Learning & Data Science</h3>
-          <p>Developed and evaluated multiple <span2>classification models</span2> (Logistic Regression, Decision Trees, Random Forest, LightGBM) to predict credit card defaults using a dataset of 30,000 entries. Performed extensive <span2>feature engineering</span2> and addressed class imbalance. Published comprehensive analysis demonstrating expertise in <span2>model evaluation</span2> and <span2>interpretability</span2>.</p>
-          <a href="https://abdulrahman.quarto.pub/predicting-credit-card-defaults-with-machine-learning-8f1b/" target="_blank" class="btn">Read Analysis</a>
-        </div>
-
-        <div class="projects-box">
-          <i class='bx bx-code-alt' ></i>
-          <h3>Web Development</h3>
-          <p>Created my portfolio website to enhance my skills in <span2>HTML</span2>, <span2>CSS</span2> , and <span2>JavaScript</span2>.
-              Previously, I worked on websites using platforms like <span2>WordPress</span2>  and <span2>Weebly</span2>, but I did not have the opportunity to use programming languages for design and development.
-              Building this site has allowed me to practice and apply my learning in a hands-on way, showcasing my <span2>knowledge</span2> and <span2>experience</span2>.
-          </p>
-              <a href="https://github.com/Abduliiz/Personal-Portfolio" target="_blank" class="btn">View Code</a>
-        </div>
-
-        <div class="projects-box">
-          <i class='bxl-java'></i>
-          <h3>Object Oriented Programming</h3>
-          <p><span2>Harmony Hub</span2> - A multi-format desktop audio player engineered in <span2>Java</span2>. Implemented robust JSON-based playlist load/save functionality and conducted rigorous <span2>JUnit testing</span2> to ensure 100% data persistence reliability. Managed source control with <span2>Git</span2> for version integrity throughout development.</p>
-          <a href="https://github.com/Abduliiz/Harmony-Hub" target="_blank" class="btn">View Project</a>
-        </div>
-
-        <div class="projects-box">
-          <i class='bx bx-bot' ></i>
-          <h3>Game Development</h3>
-          <p>Created a game from scratch over a weekend with no prior game development experience. Learned <span2>Unity game engine</span2>, <span2>event scripting</span2>, <span2>procedural generation</span2>, and <span2>C#</span2> in under 48 hours. Successfully recreated the iconic mobile game <span2>Flappy Bird</span2> demonstrating rapid learning and problem-solving abilities.</p>
-              <a href="https://github.com/Abduliiz/FlappyBird" target="_blank" class="btn">Play Game</a>
-        </div>
-        
-      </div>
-    </section>
-
-
-
-    <!-- portfolio section design -->
-
-    <section class="portfolio" id="portfolio">
-      <h2 class="heading">Latest <span>Projects</span></h2>
-      <div class="portfolio-container">
-        <div class="portfolio-box">
-          <img src="images/salatak.png" alt="Salatak App Screenshot">
-          <div class="portfolio-layer">
-            <h4>Salatak App</h4>
-            <p>Cross-Platform Flutter App (iOS/Android)</p>
-            <a href="https://apps.apple.com/us/app/salatak-addless-prayer-times/id6743453263?platform=iphone" target="_blank"><i class='bx bx-link-external'></i></a>
-          </div>
-        </div>
-
-        <div class="portfolio-box">
-          <img src="images/ML credit cards.png" alt="Machine Learning Project Visualization">
-          <div class="portfolio-layer">
-            <h4>Credit Card Defaults ML</h4>
-            <p>Machine Learning Research Project</p>
-            <a href="https://abdulrahman.quarto.pub/predicting-credit-card-defaults-with-machine-learning-8f1b/" target="_blank"><i class='bx bx-link-external'></i></a>
-          </div>
-        </div>
-
-        <div class="portfolio-box">
-          <img src="images/Harmony Hub.png" alt="">
-          <div class="portfolio-layer">
-            <h4>Harmony-Hub</h4>
-            <p>Desktop Audio Player (Java)</p>
-            <a href="https://github.com/Abduliiz/Harmony-Hub" target="_blank"><i class='bx bx-link-external'></i></a>
-          </div>
-        </div>
-
-        <div class="portfolio-box">
-          <img src="images/Flappy Bird.png" alt="">
-          <div class="portfolio-layer">
-            <h4>Flappy Bird</h4>
-            <p>Unity Game Development</p>
-            <a href="https://github.com/Abduliiz/FlappyBird" target="_blank"><i class='bx bx-link-external'></i></a>
-          </div>
-        </div>
-
-        <div class="portfolio-box">
-          <img src="images/Welcome to van.png" alt="WelcomeToVan.ca Website Screenshot">
-          <div class="portfolio-layer">
-            <h4>WelcomeToVan.ca</h4>
-            <p>Community Resource Website</p>
-            <a href="#"><i class='bx bx-link-external'></i></a>
-          </div>
-        </div>
-
-        <div class="portfolio-box">
-          <img src="images/portfolio6.jpg" alt="">
-          <div class="portfolio-layer">
-            <h4>Under Construction...</h4>
-            <p>Working on something amazing! Stay tuned.</p>
-            <a href="#"><i class='bx bx-link-external'></i></a>
-          </div>
+        <div class="hero-bottom">
+          <p><svg width="16" height="18" viewBox="0 0 20 22" aria-hidden="true"><path d="M18 9c0 5-8 12-8 12S2 14 2 9a8 8 0 1 1 16 0Z"/><circle cx="10" cy="9" r="2.8"/></svg>Vancouver, BC</p>
+          <a class="scroll-cue" href="#work">Scroll to explore<svg width="14" height="24" viewBox="0 0 14 24" aria-hidden="true"><path d="M7 1v21m-6-6 6 6 6-6"/></svg></a>
         </div>
       </div>
     </section>
 
-    <!-- Achievements section design -->
-    <section class="achievements" id="achievements">
-      <h2 class="heading">My <span>Achievements</span></h2>
-      <div class="achievements-container">
-        
-        <div class="achievement-box">
-          <div class="achievement-icon">
-            <i class='bx bx-trophy'></i>
-          </div>
-          <div class="achievement-content">
-            <h3>TD Scholarship for Community Leadership</h3>
-            <h4>CAD $70,000 National Award</h4>
-            <p>Received a prestigious national scholarship recognizing outstanding <span2>community leadership</span2> and <span2>academic excellence</span2>. This award acknowledges contributions to community development, volunteer work with underserved populations, and demonstrated potential for future leadership in technology and social impact.</p>
-          </div>
+    <section class="work section" id="work">
+      <div class="wrap">
+        <h2 class="work-label">Selected work</h2>
+        <div class="projects">
+          <article class="project featured" id="salatak" tabindex="-1" aria-labelledby="salatak-title">
+            <div class="feature-copy">
+              <h3 id="salatak-title">Salatak</h3>
+              <p class="meta">Founder &amp; tech lead</p>
+              <p>I built Salatak, an ad-free prayer companion, and led the five-person team behind it.</p>
+              <dl class="project-metric"><div><dt>People using Salatak</dt><dd>6,000+</dd></div></dl>
+              <a class="text-link" href="https://apps.apple.com/us/app/salatak-no-ads-prayer-quran/id6743453263">View on the App Store</a>
+            </div>
+            <div class="phone-stage"><img src="assets/salatak-prayer-times.webp" width="491" height="873" alt="Salatak’s home screen showing the next prayer countdown and daily prayer times in Vancouver"></div>
+          </article>
+          <article class="project">
+            <figure class="evidence dashboard"><a href="assets/brightaccess-dashboard.webp" aria-label="Open the full BrightAccess foundation dashboard screenshot"><img src="assets/brightaccess-dashboard.webp" width="1500" height="752" alt="BrightAccess foundation dashboard with scholarships, applications, pending reviews, and funding"></a><figcaption>Foundations can see which applications need review.</figcaption></figure>
+            <h3>BrightAccess</h3>
+            <p>I built application and review workflows for students, reviewers, and foundations, plus an AI assistant for form creation and application review.</p>
+            <a class="text-link" href="https://www.brightaccess.ca/">Visit BrightAccess</a>
+          </article>
+          <article class="project">
+            <figure class="evidence"><a href="assets/credit-shap.png" aria-label="Open the full SHAP waterfall chart"><img src="assets/credit-shap.png" loading="lazy" alt="SHAP waterfall chart for one prediction. Credit limit made the largest positive contribution, followed by months without a payment."></a><figcaption>Credit limit had the biggest effect on this prediction.</figcaption></figure>
+            <h3>Credit default prediction</h3>
+            <p>I benchmarked four models on 30,000 records and used SHAP to explain what drove the LightGBM predictions.</p>
+            <a class="text-link" href="https://abdulrahman.quarto.pub/predicting-credit-card-defaults-with-machine-learning-8f1b/">Read the analysis</a>
+          </article>
         </div>
-
-        <div class="achievement-box">
-          <div class="achievement-icon">
-            <i class='bx bx-code-block'></i>
-          </div>
-          <div class="achievement-content">
-            <h3>Published Mobile Application</h3>
-            <h4>Salatak App - App Store Success</h4>
-            <p>Successfully designed, developed, and published a <span2>cross-platform mobile application</span2> using Flutter. The app features advanced functionality including <span2>GPS integration</span2>, <span2>real-time data processing</span2>, and <span2>multi-language support</span2>, demonstrating end-to-end product development capabilities.</p>
-          </div>
-        </div>
-
-        <div class="achievement-box">
-          <div class="achievement-icon">
-            <i class='bx bx-brain'></i>
-          </div>
-          <div class="achievement-content">
-            <h3>Published Research Project</h3>
-            <h4>Machine Learning Analysis</h4>
-            <p>Authored and published a comprehensive <span2>machine learning research project</span2> analyzing credit card default prediction. The work demonstrates expertise in <span2>feature engineering</span2>, <span2>model evaluation</span2>, and <span2>statistical analysis</span2> using advanced techniques and large datasets.</p>
-          </div>
-        </div>
-
       </div>
     </section>
 
-    <!-- contact section design -->
-
-    <section class="contact" id="contact">
-      <h2 class="heading">Contact <span>Me</span></h2>
-      
-      <form action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value="857ab73c-80e4-414f-a930-3a998b28cca9">
-        <div class="input-box">
-          <input type="text" id = "name" name = "name" placeholder="Full Name" required>
-          <input type="email" id = "email" name = "email" placeholder="Email Address" required>
+    <section class="experience section" id="experience">
+      <div class="wrap section-grid">
+        <div class="orbit">
+          <h2>Experience</h2>
+          <canvas id="horizon" aria-hidden="true"></canvas>
         </div>
-        <div class="input-box">
-          <input type="number" name = "number" placeholder="Mobile Number">
-          <input type="text" id = "subject" name="subject" placeholder="Email Subject" required>
+        <div class="timeline">
+          <article>
+            <h3>TELUS</h3>
+            <p class="meta">Jan to Apr 2026</p>
+            <p class="role">Software Engineering Intern</p>
+            <p>Automated bulk network provisioning and built a central tool for tracking <strong>more than 214</strong> installation projects.</p>
+          </article>
+          <article>
+            <h3>Encepta</h3>
+            <p class="meta">Sep 2024 to Apr 2025</p>
+            <p class="role">Software Engineering Intern</p>
+            <p>Built a computer vision pipeline for <strong>50,000+</strong> utility-pole images. A fine-tuned YOLO model handled the first pass, with an LLM for low-confidence predictions.</p>
+          </article>
         </div>
-
-        <textarea name="message" id="message" cols="30" rows="10" placeholder="Your Message" required></textarea>
-        <input type="submit" value="Send Message" class="btn">
-        <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
-
-      </form>
-
+      </div>
     </section>
 
-    <!-- footer design -->
-    <footer class="footer">
-      <div class="footer-text">
-        <p>Copyright &copy; 2025 | All Rights Reserved.</p>
+    <section class="about section" id="about">
+      <div class="wrap section-grid">
+        <h2>About me</h2>
+        <div>
+          <p class="statement">I like shipping things people use and hearing from them about what to fix next.</p>
+          <p>I’m studying computer science at the University of British Columbia. I enjoy work that gives people time back, from faster mobile experiences to tools that take repetitive steps out of someone’s day.</p>
+        </div>
       </div>
-      <div class="footer-iconTop">
-        <a href="#home"><i class='bx bx-up-arrow-alt' ></i></a>
-      </div>
-    </footer>
+    </section>
+  </main>
 
-    <!-- scroll reveal -->
-    <script src="https://unpkg.com/scrollreveal"></script>
-
-    <!-- typed js -->
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-
-    <!-- custom js -->
-    <script src="js/script.js"></script>
-  </body>
+  <footer class="contact section" id="contact">
+    <div class="wrap section-grid">
+      <h2>Get in touch</h2>
+      <ul class="contact-links">
+        <li><a class="text-link" href="https://linkedin.com/in/alodat-abdulrahman">LinkedIn</a></li>
+        <li><a class="text-link" href="https://github.com/Abduliiz">GitHub</a></li>
+        <li><a class="text-link" href="#top">Back to top</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
 </html>
