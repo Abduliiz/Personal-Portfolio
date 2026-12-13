@@ -1,6 +1,7 @@
 (() => {
   const canvas = document.querySelector("#field");
   const button = document.querySelector("#motion");
+  const preview = document.querySelector("#preview");
   const context = canvas.getContext("2d");
   if (!context) return;
   const root = document.documentElement;
@@ -857,13 +858,13 @@
   function resize() {
     width = Math.max(1, canvas.clientWidth);
     height = Math.max(1, canvas.clientHeight);
-    mobile = matchMedia("(max-width: 42rem)").matches;
+    mobile = matchMedia("(max-width: 42rem)").matches && !matchMedia("(max-height: 30rem) and (orientation: landscape)").matches;
     const pixelRatio = Math.min(devicePixelRatio || 1, mobile ? 1.5 : 1.75);
     flightDistance = root.hasAttribute("data-flight") ? hero.offsetHeight - height * .2 : 0;
     radius = mobile ? Math.min(width * 1.08, height * .55) : Math.min(width * .60, height * 1.12, 1360);
     const actions = hero.querySelector(".hero-actions");
-    const actionsBottom = actions.offsetTop + actions.offsetHeight + actions.offsetParent.offsetTop;
-    mobileCenter = Math.max(height * .703, actionsBottom + radius * .31);
+    const actionsBottom = actions.getBoundingClientRect().bottom - heroInner.getBoundingClientRect().top;
+    mobileCenter = Math.min(height * .81, Math.max(height * .703, actionsBottom + radius * .31));
     const phoneRect = phone.getBoundingClientRect();
     phoneX = phoneRect.left + phoneRect.width / 2;
     trackTop = timeline.getBoundingClientRect().top + window.scrollY;
@@ -885,6 +886,11 @@
   }
 
   function animate(timestamp) {
+    // A slow star field needs fewer redraws than the scroll-driven flight.
+    if (settled && timestamp - previousTime < 1000 / 30 - 1) {
+      frame = requestAnimationFrame(animate);
+      return;
+    }
     const elapsed = previousTime ? Math.min(.05, (timestamp - previousTime) / 1000) : 0;
     previousTime = timestamp;
     const easing = 1 - Math.exp(-elapsed * 7);
@@ -896,7 +902,7 @@
   }
 
   function syncFrame() {
-    if (tourTime !== null || paused || document.hidden) {
+    if (tourTime !== null || paused || document.hidden || preview?.open) {
       cancelAnimationFrame(frame);
       frame = 0;
       previousTime = 0;
@@ -974,6 +980,7 @@
   }, { passive: true });
   document.documentElement.addEventListener("pointerleave", () => { target.x = target.y = 0; });
   document.addEventListener("visibilitychange", syncFrame);
+  if (preview) new MutationObserver(syncFrame).observe(preview, { attributes: true, attributeFilter: ["open"] });
 
   new ResizeObserver(resize).observe(document.body);
   window.addEventListener("resize", resize, { passive: true });

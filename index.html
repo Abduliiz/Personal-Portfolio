@@ -12,21 +12,20 @@
   <link rel="stylesheet" href="portfolio.css">
   <link rel="stylesheet" href="tour.css">
   <script src="spiral.js" defer></script>
+  <script src="preview.js" defer></script>
+  <script src="metrics.js" defer></script>
   <script src="tour.js" defer></script>
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
+<body id="top">
+  <a class="skip" href="#work">Skip to projects</a>
   <div class="sky" aria-hidden="true"><canvas id="field"></canvas></div>
   <button id="motion" class="motion" type="button" hidden>Pause motion</button>
-  <header class="site-header" id="top">
+  <header class="site-header">
     <div class="wrap bar">
-      <a class="identity" href="#top">
-        <svg width="38" height="32" viewBox="0 0 38 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-          <g transform="rotate(-24 19 16)"><circle cx="19" cy="16" r="10.6"/><path d="M8 12.9C-17 19 34 23 38 16Q38 14 30 13" transform="translate(1 0) scale(.95 1)"/><circle cx="31" cy="6" r="1.8" fill="currentColor" stroke="none"/></g>
-        </svg>Abdulrahman Al Odat</a>
       <nav aria-label="Main navigation">
         <a href="#work">Work</a>
         <a href="#experience">Experience</a>
+        <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -36,48 +35,74 @@
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <h1 id="intro">Abdulrahman<br>Al Odat</h1>
-          <p>UBC computer science student building mobile apps, automation, and applied ML.</p>
+          <p>I study computer science at UBC and build mobile apps, automation tools, and machine learning models.</p>
           <div class="hero-actions">
             <button id="start-tour" hidden class="button" type="button" aria-haspopup="dialog">
               <svg width="15" height="16" viewBox="0 0 15 16" aria-hidden="true"><path d="M2 2v12l11-6z"/></svg>
-              Start guided experience <span>1:04</span>
+              Start guided tour <span>1:04</span>
             </button>
-            <a class="button" href="#salatak">View projects <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6"/></svg></a>
-            <a class="text-link" aria-label="Résumé (PDF)" href="assets/Abdulrahman-Al-Odat-Resume.pdf">Résumé <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+            <div class="hero-links">
+              <a href="#work" aria-label="View projects">
+                <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+              </a>
+              <a href="assets/Abdulrahman-Al-Odat-Resume.pdf" aria-label="Résumé (PDF)">
+                <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h6"/></svg>
+              </a>
+            </div>
           </div>
         </div>
         <div class="hero-bottom">
-          <p><svg width="16" height="18" viewBox="0 0 20 22" aria-hidden="true"><path d="M18 9c0 5-8 12-8 12S2 14 2 9a8 8 0 1 1 16 0Z"/><circle cx="10" cy="9" r="2.8"/></svg>Vancouver, BC</p>
           <a class="scroll-cue" href="#work">Scroll to explore<svg width="14" height="24" viewBox="0 0 14 24" aria-hidden="true"><path d="M7 1v21m-6-6 6 6 6-6"/></svg></a>
         </div>
       </div>
     </section>
 
-    <section class="work section" id="work">
+    <section class="work section" id="work" tabindex="-1" aria-labelledby="work-title">
       <div class="wrap">
-        <h2 class="work-label">Selected work</h2>
+        <h2 class="work-label" id="work-title">Selected work</h2>
         <div class="projects">
           <article class="project featured" id="salatak" tabindex="-1" aria-labelledby="salatak-title">
             <div class="feature-copy">
               <h3 id="salatak-title">Salatak</h3>
               <p class="meta">Founder &amp; tech lead</p>
-              <p>I built Salatak, an ad-free prayer companion, and led the five-person team behind it.</p>
-              <dl class="project-metric"><div><dt>People using Salatak</dt><dd>6,000+</dd></div></dl>
+              <p>I led five engineers building an ad-free prayer app for iOS and Android. Caching prayer times on each device cut API calls by <strong>80%</strong>.</p>
+              <ul class="stack" aria-label="Technology stack"><li>Flutter</li><li>Dart</li><li>Firebase</li></ul>
+              <dl class="project-metric"><div><dt>Salatak users</dt><dd>6,000+</dd></div></dl>
               <a class="text-link" href="https://apps.apple.com/us/app/salatak-no-ads-prayer-quran/id6743453263">View on the App Store</a>
             </div>
             <div class="phone-stage"><img src="assets/salatak-prayer-times.webp" width="491" height="873" alt="Salatak’s home screen showing the next prayer countdown and daily prayer times in Vancouver"></div>
           </article>
           <article class="project" id="brightaccess" tabindex="-1">
-            <figure class="evidence dashboard"><a href="assets/brightaccess-dashboard.webp" aria-label="Open the full BrightAccess foundation dashboard screenshot"><img src="assets/brightaccess-dashboard.webp" width="1500" height="752" alt="BrightAccess foundation dashboard with scholarships, applications, pending reviews, and funding"></a><figcaption>Foundations can see which applications need review.</figcaption></figure>
+            <figure class="evidence scholarship-search"><a href="assets/brightaccess-search.png" aria-label="Open the full BrightAccess scholarship search screenshot"><img src="assets/brightaccess-search.png" loading="lazy" width="2940" height="1434" alt="BrightAccess scholarship search with a keyword field and filters"></a></figure>
             <h3>BrightAccess</h3>
-            <p>I built application and review workflows for students, reviewers, and foundations, plus an AI assistant for form creation and application review.</p>
+            <p class="meta">Full-stack development</p>
+            <p>I built a scholarship platform for <strong>17+ organizations across Canada</strong>. Students can find awards that match their profiles. Foundations use a Gemini assistant to create forms and review applications.</p>
+            <ul class="stack" aria-label="Technology stack"><li>Next.js</li><li>React</li><li>TypeScript</li><li>PostgreSQL</li><li>Redis</li><li>Gemini API</li><li>Firebase</li><li>AWS</li></ul>
             <a class="text-link" href="https://www.brightaccess.ca/">Visit BrightAccess</a>
           </article>
           <article class="project" id="credit" tabindex="-1">
-            <figure class="evidence"><a href="assets/credit-shap.png" aria-label="Open the full SHAP waterfall chart"><img src="assets/credit-shap.png" loading="lazy" alt="SHAP waterfall chart for one prediction. Credit limit made the largest positive contribution, followed by months without a payment."></a><figcaption>Credit limit had the biggest effect on this prediction.</figcaption></figure>
+            <figure class="evidence"><a href="assets/credit-shap.png" aria-label="Open the full SHAP waterfall chart"><img src="assets/credit-shap.png" loading="lazy" alt="SHAP waterfall chart for one prediction. Credit limit made the largest positive contribution, followed by months without a payment."></a></figure>
             <h3>Credit default prediction</h3>
-            <p>I benchmarked four models on 30,000 records and used SHAP to explain what drove the LightGBM predictions.</p>
+            <p class="meta">Machine learning (ML) · Classification</p>
+            <p>I compared four models on <strong>30,000 credit card records</strong> to predict default risk. I used SHAP to show how factors like credit limit and payment history shaped each LightGBM prediction.</p>
+            <ul class="stack" aria-label="Technology stack"><li>LightGBM</li><li>SHAP</li><li>Quarto</li></ul>
             <a class="text-link" href="https://abdulrahman.quarto.pub/predicting-credit-card-defaults-with-machine-learning-8f1b/">Read the analysis</a>
+          </article>
+          <article class="project" id="flappynerd" tabindex="-1">
+            <figure class="evidence"><a href="images/Flappy%20Bird.png" aria-label="Open the full FlappyNerd screenshot"><img src="images/Flappy%20Bird.png" loading="lazy" alt="A bird flying between pink obstacles against a mountain backdrop"></a></figure>
+            <h3>FlappyNerd</h3>
+            <p class="meta">Game development</p>
+            <p>I learned Unity and C# by rebuilding the first game I ever played, from the tap-to-fly controls to the randomly generated obstacles.</p>
+            <ul class="stack" aria-label="Technology stack"><li>Unity</li><li>C#</li></ul>
+            <a class="text-link" href="https://github.com/Abduliiz/FlappyNerd">View FlappyNerd on GitHub</a>
+          </article>
+          <article class="project" id="harmony-hub" tabindex="-1">
+            <figure class="evidence"><a href="images/Harmony%20Hub.png" aria-label="Open the full Harmony Hub screenshot"><img src="images/Harmony%20Hub.png" loading="lazy" alt="Harmony Hub desktop player showing track details, a playlist, and playback controls"></a></figure>
+            <h3>Harmony Hub</h3>
+            <p class="meta">Desktop development</p>
+            <p>I built a desktop music player in Java. Listeners can rate tracks, organize their library, and save playlists as JSON files to reopen later.</p>
+            <ul class="stack" aria-label="Technology stack"><li>Java</li><li>JSON</li></ul>
+            <a class="text-link" href="https://github.com/Abduliiz/Harmony-Hub">View Harmony Hub on GitHub</a>
           </article>
         </div>
       </div>
@@ -94,13 +119,19 @@
             <h3>TELUS</h3>
             <p class="meta">Jan to Apr 2026</p>
             <p class="role">Software Engineering Intern</p>
-            <p>Automated bulk network provisioning and built a central tool for tracking <strong>more than 214</strong> installation projects.</p>
+            <dl class="project-metric"><div><dt>Annual savings from automating bulk network provisioning</dt><dd>$217,950+</dd></div></dl>
+            <p>I built a work-order platform for <strong>219 users across 13 teams</strong>. It cut return rates by <strong>80%</strong> and saved teams <strong>54+ hours a week</strong>.</p>
+            <p>TELUS’s internal language models flagged missing details. I used the Gmail API to send correction requests automatically.</p>
+            <ul class="stack" aria-label="Technology stack"><li>React</li><li>FastAPI</li><li>Tailwind CSS</li><li>Google Cloud</li><li>LLMs</li><li>Gmail API</li></ul>
           </article>
           <article id="encepta" tabindex="-1">
             <h3>Encepta</h3>
             <p class="meta">Sep 2024 to Apr 2025</p>
             <p class="role">Software Engineering Intern</p>
-            <p>Built a computer vision pipeline for <strong>50,000+</strong> utility-pole images. A fine-tuned YOLO model handled the first pass, with an LLM for low-confidence predictions.</p>
+            <dl class="project-metric"><div><dt>Reduction in manual image review</dt><dd>99%</dd></div></dl>
+            <p>I built a computer vision pipeline that processed <strong>50,000+ utility pole images</strong>. I fine-tuned YOLO for the first pass and sent low-confidence predictions to a language model for a second look.</p>
+            <p>I also automated backups from the Fulcrum API to Amazon S3 using scheduled AWS Lambda jobs.</p>
+            <ul class="stack" aria-label="Technology stack"><li>Python</li><li>PyTorch</li><li>YOLO</li><li>LLMs</li><li>AWS Lambda</li><li>Amazon S3</li></ul>
           </article>
         </div>
       </div>
@@ -110,8 +141,8 @@
       <div class="wrap section-grid">
         <h2>About me</h2>
         <div>
-          <p class="statement">I like shipping things people use and hearing from them about what to fix next.</p>
-          <p>I’m studying computer science at the University of British Columbia. I enjoy work that gives people time back, from faster mobile experiences to tools that take repetitive steps out of someone’s day.</p>
+          <p class="statement">My favorite part of building software is finding out what people do with it.</p>
+          <p>I study computer science at the University of British Columbia and lead the team behind Salatak. I like hearing where people get stuck and using that feedback to decide what to fix next.</p>
         </div>
       </div>
     </section>
@@ -123,10 +154,21 @@
       <ul class="contact-links">
         <li><a class="text-link" href="https://linkedin.com/in/alodat-abdulrahman">LinkedIn</a></li>
         <li><a class="text-link" href="https://github.com/Abduliiz">GitHub</a></li>
+        <li><a class="text-link" href="assets/Abdulrahman-Al-Odat-Resume.pdf">Résumé (PDF)</a></li>
         <li><a class="text-link" href="#top">Back to top</a></li>
       </ul>
     </div>
   </footer>
+  <dialog id="preview" aria-labelledby="preview-title">
+    <div class="preview-bar">
+      <h2 id="preview-title"></h2>
+      <a class="text-link" target="_blank" rel="noopener">Full size ↗</a>
+      <form method="dialog">
+        <button type="submit" aria-label="Close preview" autofocus>×</button>
+      </form>
+    </div>
+    <img alt="">
+  </dialog>
   <dialog id="tour" aria-label="Guided portfolio experience">
     <audio id="score" src="assets/universe.m4a" preload="none"></audio>
     <div class="tour-top">
@@ -151,7 +193,7 @@
         <div>
           <p class="kicker">Founder &amp; tech lead</p>
           <h2>Salatak</h2>
-          <p>I led a team of five to build an ad-free prayer companion. Today, <strong>6,000+ people</strong> use Salatak.</p>
+          <p>I led five engineers to build an ad-free prayer companion. Today, <strong>6,000+ people</strong> use Salatak.</p>
           <a href="#salatak">Explore Salatak</a>
         </div>
         <div class="shot handset"><img src="assets/salatak-prayer-times.webp" width="491" height="873" alt="Prayer times in Vancouver on Salatak"></div>
@@ -160,10 +202,10 @@
         <div>
           <p class="kicker">Scholarship applications</p>
           <h2>BrightAccess</h2>
-          <p>I built the tools students use to apply and an AI assistant that helps foundations create forms and review applications.</p>
+          <p>I built a scholarship platform for <strong>17+ Canadian organizations</strong> with a Gemini assistant that helps foundations create forms and review applications.</p>
           <a href="#brightaccess">Explore BrightAccess</a>
         </div>
-        <div class="shot dashboard-shot"><img src="assets/brightaccess-dashboard.webp" width="1500" height="752" alt="Scholarship review dashboard"></div>
+        <div class="shot search-shot"><img src="assets/brightaccess-search.png" loading="lazy" width="2940" height="1434" alt="BrightAccess scholarship search and filters"></div>
       </section>
       <section data-at="32" data-label="Selected work" class="scene split credit" hidden>
         <div>
@@ -184,7 +226,7 @@
         <div>
           <p class="kicker">Software engineering intern</p>
           <h2>Encepta</h2>
-          <p>I fine-tuned YOLO to inspect utility pole photos. When its confidence was low, a language model took a second look.</p>
+          <p>I paired a fine-tuned YOLO model with a language model to inspect utility pole photos, cutting manual review by <strong>99%</strong>.</p>
           <a href="#encepta">Explore my role</a>
         </div>
         <div class="shot stat"><strong>50,000+</strong>utility pole images</div>
@@ -193,10 +235,10 @@
         <div>
           <p class="kicker">Software engineering intern</p>
           <h2>TELUS</h2>
-          <p>I automated bulk network provisioning and built a tool so teams could track every installation in one place.</p>
+          <p>I automated bulk network provisioning. I also built an AI tool that cut work-order returns by 80% across 13 teams.</p>
           <a href="#telus">Explore my role</a>
         </div>
-        <div class="shot stat"><strong>214+</strong>installation projects</div>
+        <div class="shot stat savings"><strong>$217,950+</strong>annual provisioning savings</div>
       </section>
       <section data-at="56" data-label="Contact" class="scene title-shot finale" hidden>
         <h2>What could we<br><em>build together?</em></h2>

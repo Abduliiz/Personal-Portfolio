@@ -11,6 +11,7 @@
   const slider = tour.querySelector('#seek');
   const elapsed = tour.querySelector('#elapsed');
   const chapter = tour.querySelector('#chapter');
+  const cinema = tour.querySelector('.cinema');
   const scenes = Array.from(tour.querySelectorAll('.scene'));
   const starts = scenes.map(scene => Number(scene.dataset.at));
   const duration = Number(slider.max);
@@ -44,24 +45,26 @@
     if (changed) {
       if (current !== -1 && scenes[current].contains(document.activeElement)) playback.focus();
       scenes.forEach(item => item.hidden = item !== scene);
+      cinema.scrollTop = 0;
       chapter.textContent = scene.dataset.label;
       previous.disabled = index === 0;
       next.disabled = index === scenes.length - 1;
       current = index;
     }
     const still = reduced.matches || root.hasAttribute('data-motion-paused');
+    const readable = still || !playing;
     const age = position - starts[index];
     const length = (starts[index + 1] ?? duration) - starts[index];
     // Leave the last two seconds of the prologue clear for the dive.
     const exit = index === 1 && !still ? 1.9 : length;
     const enter = ramp(age / .84);
     const fade = index === scenes.length - 1 ? 1 : ramp((exit - age) / .5);
-    scene.style.opacity = still ? 1 : Math.min(.14 + enter, fade);
+    scene.style.opacity = readable ? 1 : Math.min(.14 + enter, fade);
     const delay = index === 0 ? 2.2 : index === 2 ? 1.15 : .3;
-    scene.style.setProperty('--reveal', still ? 1 : ramp((age - delay) / .85));
-    scene.style.setProperty('--lift', still ? '0px' : (1 - enter) ** 3 * 24 + 'px');
+    scene.style.setProperty('--reveal', readable ? 1 : ramp((age - delay) / .85));
+    scene.style.setProperty('--lift', readable ? '0px' : (1 - enter) ** 3 * 24 + 'px');
     scene.style.setProperty('--zoom', still ? 1 : .96 + .1 * age / length);
-    scene.style.setProperty('--fill', still ? 1 : 1 - (1 - ramp((age - .3) / 2)) ** 3);
+    scene.style.setProperty('--fill', readable ? 1 : 1 - (1 - ramp((age - .3) / 2)) ** 3);
     slider.value = position;
     slider.style.setProperty('--played', position / duration * 100 + '%');
     const stamp = Math.floor(position / 60) + ':' + String(Math.floor(position % 60)).padStart(2, '0');
@@ -76,6 +79,7 @@
     playing = false;
     cancelAnimationFrame(frame);
     score.pause();
+    if (tour.open) render(position);
     transport();
   }
 
@@ -165,7 +169,8 @@
       const target = document.querySelector(link.hash);
       close();
       location.hash = link.hash;
-      target.scrollIntoView({block: target.matches('.timeline article') ? 'center' : 'start'});
+      const fits = target.offsetHeight < window.innerHeight;
+      target.scrollIntoView({block: fits && target.matches('.timeline article') ? 'center' : 'start'});
       target.focus({preventScroll: true});
     });
   });
@@ -190,6 +195,5 @@
   });
   window.addEventListener('pagehide', () => { if (tour.open) close(); });
   syncSound();
-  start.nextElementSibling.className = 'text-link browse';
   start.hidden = false;
 })();

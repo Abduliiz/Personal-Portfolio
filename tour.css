@@ -6,13 +6,9 @@
   #start-tour span { display: none; }
   .hero-actions { gap: 1rem; font-size: .92rem; }
 }
-@media (max-width: 56rem) {
-  .hero-actions .browse { display: none; }
-}
 @media (max-width: 23rem) {
   #start-tour { gap: .4rem; padding-inline: .6rem; }
   .hero-actions { font-size: .82rem; gap: .65rem; }
-  .hero-actions .text-link { gap: .15rem; }
 }
 
 html[data-touring] { overflow: hidden; }
@@ -132,8 +128,8 @@ html[data-touring] body > :is(header, main, footer, #motion) { visibility: hidde
 .handset { width: min(24vw, 39vh, 23rem); filter: drop-shadow(0 0 4rem #12bb984a); }
 .shot img { display: block; height: auto; }
 .handset img { width: 100%; clip-path: inset(.6% 2.5% 0 2% round 18% 18% 0 0 / 10% 10% 0 0); mask-image: linear-gradient(black 76%, transparent); }
-.dashboard-shot { width: 108%; overflow: hidden; border-radius: .75rem; aspect-ratio: 1.56; box-shadow: 0 1rem 7rem #416fc346; }
-.dashboard-shot img { width: 160%; margin: -11% 0 0 -38%; }
+.search-shot { width: 108%; overflow: hidden; border-radius: .75rem; aspect-ratio: 2940 / 1434; box-shadow: 0 1rem 7rem #416fc346; }
+.search-shot img { width: 100%; }
 .factors { margin: 0; width: 90%; font-size: clamp(.9rem, 1.3vw, 1.2rem); }
 .factors figcaption { color: var(--accent); margin-bottom: 1.4em; }
 .factors div { position: relative; padding-bottom: 1.1em; margin-bottom: 1.2em; }
@@ -143,6 +139,7 @@ html[data-touring] body > :is(header, main, footer, #motion) { visibility: hidde
 .factors div:nth-last-child(-n+2) i { background: #8cbfee; left: auto; right: 75%; transform-origin: right; }
 .role-shot > div:first-child { order: 1; }
 .stat { font-size: clamp(1rem, 1.7vw, 1.6rem); text-align: center; text-shadow: 0 0 20px #030816, 0 3px 10px #030816; align-self: start; margin-top: -3vh; }
+.stat.savings strong { font-size: min(7vw, 8rem); }
 .stat strong { display: block; font: 500 min(9vw, 10rem)/1.1 var(--display); letter-spacing: -.06em; }
 .end-links { margin-top: 2rem; display: flex; align-items: center; justify-content: center; gap: 2rem; text-shadow: none; }
 @media (max-width: 42rem) and (orientation: portrait) {
@@ -155,12 +152,13 @@ html[data-touring] body > :is(header, main, footer, #motion) { visibility: hidde
   .scene p:not(.kicker) { font-size: clamp(.95rem, 2.15vh, 1.17rem); margin: .8rem auto 0; line-height: 1.42; }
   .scene .kicker { margin-inline: auto; font-size: .68rem; }
   .handset { width: min(56vw, 23vh); }
-  .dashboard-shot { width: min(100%, 54vh); }
+  .search-shot { width: min(100%, 54vh); }
   .factors { font-size: min(3.7vw, 1.82vh); text-align: left; }
   .factors div { margin-bottom: .95em; padding-bottom: .85em; }
   .role-shot > div:first-child { order: 0; }
   .stat { margin-top: 0; }
   .stat strong { font-size: 18vw; }
+  .stat.savings strong { font-size: 14vw; }
   .role-shot { gap: 10vh; }
   .end-links { flex-direction: column; gap: .45rem; }
   .beat h2, .title-shot h2 { font-size: 12vw; }
