@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spiral Field — Portfolio Hero</title>
+<style>
+:root{color-scheme:dark;--bg:#0a0c10;--text:#f4f3f0;--muted:#a0a5ae}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--text)}.hero{position:relative;isolation:isolate;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:clamp(28px,7vw,110px);background:radial-gradient(ellipse at 70% 52%,#161e28 0%,#0a0c10 65%)}canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}.hero:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#0a0c10 0%,#0a0c10e0 16%,#0a0c1070 42%,transparent 65%),linear-gradient(0deg,#0a0c10 0%,transparent 18%)}.copy{max-width:680px;position:relative}.eyebrow{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:500;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}.eyebrow:before{content:'';width:7px;height:7px;border-radius:50%;background:#a7e3ca;box-shadow:0 0 15px #a7e3ca70}h1{font-size:clamp(48px,7.1vw,108px);font-weight:520;letter-spacing:-.075em;line-height:.96;margin:26px 0 22px}h1 span{display:block;color:#a9b0bc}p{max-width:350px;color:var(--muted);font-size:clamp(15px,1.6vw,19px);line-height:1.6;margin:0}.hint{position:absolute;right:clamp(24px,4vw,64px);bottom:32px;color:#8994a1;font-size:10px;letter-spacing:.16em;text-transform:uppercase}.pause{position:absolute;right:clamp(24px,4vw,64px);top:30px;background:#161b24a0;color:#bdc5cf;border:1px solid #6e819044;border-radius:99px;padding:8px 13px;font:11px inherit;cursor:pointer}.pause:focus-visible{outline:2px solid #a7e3ca;outline-offset:4px}@media(max-width:640px){.hero{align-items:flex-start;padding-top:14vh}.hero:after{background:linear-gradient(180deg,#0a0c10 0%,#0a0c10d0 15%,#0a0c1040 42%,transparent 65%,#0a0c10 100%)}.hint{bottom:24px}.pause{top:16px}}@media(prefers-reduced-motion:reduce){.hint{display:none}}
+</style>
+</head>
+<body><main class="hero" id="hero"><canvas id="field" aria-hidden="true"></canvas><div class="copy"><div class="eyebrow">Software engineer &amp; builder</div><h1>Abdulrahman<span>Al Odat.</span></h1><p>Building thoughtful software for a world that moves fast.</p></div><button class="pause" id="pause" type="button" aria-pressed="false">Pause motion</button><div class="hint" aria-hidden="true">Move your cursor to explore</div></main>
+<script>
+(() => {
+ const canvas=document.getElementById('field'), hero=document.getElementById('hero'), button=document.getElementById('pause');
+ const ctx=canvas.getContext('2d',{alpha:true}); if(!ctx){button.hidden=true;return;}
+ // Tweak these constants to make the field your own. No external dependencies.
+ const config={arms:92,steps:83,twist:4.5,speed:.12,density:1};
+ let W=1,H=1,dpr=1,frame=0,t=0,prev=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches, pointer={x:0,y:0},target={x:0,y:0};
+ const palette=['rgba(102,130,160,.28)','rgba(128,155,187,.42)','rgba(154,181,207,.59)','rgba(197,216,229,.76)','rgba(238,242,235,.88)'];
+ const pts=[];let seed=173;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+ for(let a=0;a<config.arms;a++)for(let j=0;j<config.steps;j++){
+  let u=(j+.35+rand()*.5)/config.steps;let p=a/config.arms*Math.PI*2;let r=rand();
+  pts.push({u,p:p+(rand()-.5)*.016,seed:rand()*6.283,bin:Math.min(4,Math.floor((r*.66+(1-u)*.42)*5)),len:.58+rand()*.75});
+ }
+ function resize(){const rect=hero.getBoundingClientRect();W=Math.max(1,rect.width);H=Math.max(1,rect.height);dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw();}
+ function draw(){ctx.clearRect(0,0,W,H);const mobile=W<640;const cx=W*(mobile?.57:.73)+pointer.x*22,cy=H*(mobile?.67:.52)+pointer.y*18,R=Math.max(W*(mobile?.78:.52),H*.68);const tilt=mobile?.86:.78;
+  // Soft light underneath the individual marks.
+  const glow=ctx.createRadialGradient(cx,cy,R*.025,cx,cy,R*.92);glow.addColorStop(0,'rgba(108,154,180,0.0)');glow.addColorStop(.23,'rgba(83,122,164,.12)');glow.addColorStop(.65,'rgba(52,83,125,.055)');glow.addColorStop(1,'rgba(12,18,24,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+  const paths=palette.map(()=>new Path2D());
+  for(const v of pts){const u=v.u;const rad=R*(.057+.943*Math.pow(u,1.04));const pulse=Math.sin(u*16-v.p*3-t*.8+v.seed*.14);const angle=v.p+config.twist*Math.pow(1-u,1.15)+t*config.speed+Math.sin(u*10-t*.55)*.055+pulse*.045;
+   const rr=rad+Math.sin(v.p*5+u*13-t*.7)*R*.007;let x=cx+rr*Math.cos(angle),y=cy+rr*Math.sin(angle)*tilt;const dx=x-(cx+pointer.x*R*.85),dy=y-(cy+pointer.y*R*.65);const fall=Math.exp(-(dx*dx+dy*dy)/(R*R*.15));x+=pointer.x*fall*35;y+=pointer.y*fall*35;
+   if(x<-10||x>W+10||y<-10||y>H+10)continue;
+   const tangent=angle- Math.atan(4.6*u*Math.pow(1-u,.15));const len=Math.min(6,Math.max(.85, R/640*(1.1+u*4.4)*v.len));const sx=Math.cos(tangent)*len*.5,sy=Math.sin(tangent)*len*.5*tilt;
+   const bin=Math.max(0,Math.min(4,v.bin+(pulse>.73?1:0)-(u>.84?1:0)));paths[bin].moveTo(x-sx,y-sy);paths[bin].lineTo(x+sx,y+sy);
+  }
+  ctx.lineCap='round';for(let i=0;i<paths.length;i++){ctx.strokeStyle=palette[i];ctx.lineWidth=(.72+i*.15)*Math.max(.7,Math.min(1.25,W/900));ctx.stroke(paths[i]);}
+ }
+ function loop(now){if(paused||document.hidden){frame=0;prev=0;return;}const dt=prev?Math.min((now-prev)/1000,.05):0;prev=now;t+=dt;pointer.x+=(target.x-pointer.x)*.055;pointer.y+=(target.y-pointer.y)*.055;draw();frame=requestAnimationFrame(loop);}
+ function sync(){button.textContent=paused?'Play motion':'Pause motion';button.setAttribute('aria-pressed',String(paused));if(paused){cancelAnimationFrame(frame);frame=0;prev=0;draw();}else if(!frame&&!document.hidden){frame=requestAnimationFrame(loop);}}
+ hero.addEventListener('pointermove',e=>{if(paused)return;const b=hero.getBoundingClientRect();target.x=((e.clientX-b.left)/W-.5)*2;target.y=((e.clientY-b.top)/H-.5)*2;},{passive:true});hero.addEventListener('pointerleave',()=>{target.x=target.y=0;});button.addEventListener('click',()=>{paused=!paused;sync();});document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0;prev=0;}else sync();});window.addEventListener('resize',resize,{passive:true});resize();sync();
+})();
+</script></body></html>

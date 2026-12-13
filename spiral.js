@@ -37,6 +37,7 @@
   let frame = 0;
   let previousTime = 0;
   let time = 0;
+  let tourTime = null;
   let scroll = window.scrollY;
   let cameraProgress = 0;
   const pointer = { x: 0, y: 0 };
@@ -463,7 +464,8 @@
     const ring = startRadius * (span * 1.45 / startRadius) ** (fall ** 1.66);
     const roll = -.16 - .34 * ease(.09, .47, progress);
     const focusX = mix(width * (mobile ? .51 : .755) + pointer.x * 14, width * .5, steer);
-    const focusY = mix((mobile ? mobileCenter : height * .515) + pointer.y * 10, height * .5, steer);
+    const originY = mobile ? (tourTime === null ? mobileCenter : height * .68) : height * .515;
+    const focusY = mix(originY + pointer.y * 10, height * .5, steer);
     const offset = .44 * ring * ease(.07, .31, progress);
     const x = focusX - Math.sin(roll) * offset;
     const y = focusY + Math.cos(roll) * offset;
@@ -489,12 +491,16 @@
     const exit = ease(.63, .91, progress);
     const opacity = entry * (1 - ease(.66, 1, progress));
     const bend = ease(.39, .66, progress) * (1 - exit);
-    const x = mix(focusX, phoneX, exit) + Math.sin(flight * fullTurn) * width * .052 * bend;
+    const destination = tourTime === null ? phoneX : width * .5;
+    const x = mix(focusX, destination, exit) + Math.sin(flight * fullTurn) * width * .052 * bend;
     const y = focusY + height * (.12 * exit + Math.sin(flight * Math.PI) * .055 * bend);
     const scale = mix(ring * .53, span, ease(.31, .475, progress));
 
     // A feathered opening expands from within the shadow. Only replace the
     // surrounding sky once the opening covers every corner of the viewport.
+    // Scope the aperture fade to this pass. A seek can jump straight
+    // to the orbit shot, where the planet needs full opacity.
+    context.save();
     context.globalAlpha = opacity;
     if (progress < .425) {
       const aperture = context.createRadialGradient(x, y, 0, x, y, scale);
@@ -562,6 +568,7 @@
     const core = scale * mix(.068, .3, exit);
     drawGlow(coreGlow, 0, 0, core, core, opacity * .85);
     drawGlow(seaGlow, 0, 0, scale * .38, scale * .4, opacity * exit);
+    context.restore();
     context.restore();
   }
 
@@ -710,6 +717,7 @@
     }
     planet = band.value;
     drawExperience();
+    if (tourTime !== null) draw();
     if (scroll + height > horizonTop && scroll < trackBottom) fadeInScene(horizon);
   }
 
@@ -732,11 +740,14 @@
       lastOrbit = view;
     }
     if (!orbitPaint || !planet) return;
-    const paint = orbitPaint;
+    orbitPaint.clearRect(0, 0, w, h);
+    drawPlanet(orbitPaint, w, h, view);
+  }
+
+  function drawPlanet(paint, w, h, view) {
     const size = Math.min(w, h * 1.65);
     const drift = ease(.08, .89, view);
     const offset = h * .43 - size * .42 + h * (.1 - drift * .18);
-    paint.clearRect(0, 0, w, h);
     paint.save();
     paint.translate(0, offset);
     paint.scale(size, size);
@@ -772,7 +783,49 @@
     paint.restore();
   }
 
+  // The guided cut borrows the same sky. Its clock is seekable and leaves
+  // the scroll camera, pointer and the visitor's motion setting intact.
+  function drawTour(t) {
+    const still = paused || motionPreference.matches;
+    const localTime = time;
+    if (!still) time += t;
+    context.clearRect(0, 0, width, height);
+    if (t < 11 && (!still || t < 10)) {
+      // Settle the shadow behind “Well…” before the final acceleration.
+      const fall = .044 * ease(0, 5.9, t) + .19 * ease(5.8, 7.4, t)
+        + .1 * ease(7.3, 8.8, t) + .666 * ease(8.4, 11, t);
+      drawFlight(still ? 0 : fall);
+    } else {
+      drawDeepSpace();
+    }
+    if (t >= 9.5) {
+      const span = Math.max(width, height);
+      const light = still ? 0 : ease(9.5, 10, t) * (1 - ease(10, 11.8, t));
+      const orbit = still ? .55 : ease(38, 58, t);
+      context.save();
+      context.globalCompositeOperation = "screen";
+      context.translate(width * .5, height * .5);
+      context.rotate(still ? 0 : (t - 10) * .009);
+      context.globalAlpha = .67 * (still ? 1 : ease(9.5, 11, t));
+      context.drawImage(dust, -span, -span, span * 2, span * 2);
+      drawGlow(goldGlow, 0, 0, span * .84, height * .58, light * .85);
+      drawGlow(coreGlow, 0, 0, span * .7, height * .034, light);
+      context.restore();
+      if (planet && t >= 38 && (!still || t >= 40)) {
+        context.save();
+        const rise = still ? 1 : ease(38, 43, t);
+        const sink = still ? 0 : ease(54, 60, t);
+        // Keep the moving sunrise below the impact figures.
+        context.translate(0, height * (1 - rise + .21 * sink + (mobile ? .37 : .22)));
+        drawPlanet(context, mobile ? width * 1.42 : width * .78, height, orbit);
+        context.restore();
+      }
+    }
+    time = localTime;
+  }
+
   function draw(elapsed = 0) {
+    if (tourTime !== null) return drawTour(tourTime);
     const progress = flightDistance ? clamp(scroll / flightDistance) : 0;
     // Ease discrete wheel steps without delaying native scrolling, direct
     // links, or the alignment of the tunnel exit with the phone.
@@ -843,7 +896,7 @@
   }
 
   function syncFrame() {
-    if (paused || document.hidden) {
+    if (tourTime !== null || paused || document.hidden) {
       cancelAnimationFrame(frame);
       frame = 0;
       previousTime = 0;
@@ -875,6 +928,19 @@
     scroll = window.scrollY;
     resize();
   }
+
+  window.portfolioSky = {
+    cue(seconds) {
+      const starting = tourTime === null;
+      tourTime = seconds;
+      if (starting) syncFrame();
+      drawTour(seconds);
+    },
+    release() {
+      tourTime = null;
+      updateScene(true);
+    },
+  };
 
   function setPaused(value) {
     paused = value;
