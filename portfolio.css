@@ -64,6 +64,8 @@ p { color: var(--muted); max-width: 58ch; }
 nav { display: flex; flex-wrap: wrap; gap: clamp(0.75rem, 3vw, 2.25rem); }
 nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--muted); font-size: 0.875rem; }
 nav a:hover { color: var(--accent); }
+.nav-resume { color: var(--accent); gap: .3em; white-space: nowrap; }
+.nav-resume:hover { color: var(--text); }
 
 .hero { position: relative; }
 .sky {
@@ -129,22 +131,7 @@ h1 {
   font-weight: 650;
 }
 .button:hover { background: var(--text); border-color: var(--text); }
-.hero-actions { display: flex; flex-direction: column; align-items: center; width: fit-content; gap: .85rem; margin-top: 1.5rem; }
-.hero-links { display: flex; gap: .85rem; }
-.hero-links a {
-  position: relative;
-  display: grid; place-items: center; width: 46px; height: 46px;
-  border: 1px solid var(--line); border-radius: 50%; color: var(--accent);
-  background: #090d17aa;
-}
-.hero-links a:is(:hover, :focus-visible) { color: var(--ink); background: var(--accent); }
-.hero-links a::after {
-  content: attr(aria-label); position: absolute; top: calc(100% + .5rem); left: 50%;
-  transform: translateX(-50%); visibility: hidden; pointer-events: none; white-space: nowrap;
-  font-size: .8rem; color: var(--text); background: #090e1b; padding: .25rem .55rem; border-radius: .35rem;
-}
-.hero-links a:is(:hover, :focus-visible)::after { visibility: visible; }
-.hero-links svg { fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: round; }
+.hero-actions { margin-top: 1.5rem; }
 /* A technology name stays together when the stack wraps. */
 .stack {
   display: flex;
@@ -349,6 +336,17 @@ html:has(#preview[open]) { overflow: hidden; }
 .timeline .spark { position: absolute; top: 1.5rem; left: 0; width: 5px; height: 5px; border-radius: 50%; margin: -2.5px; background: white; box-shadow: 0 0 7px 2px #ffce8f, 0 0 22px 7px #ffae4570; z-index: 2; }
 .timeline article:last-child { padding-bottom: 0; }
 .role { margin: 0.4rem 0 0.65rem; color: var(--text); }
+.awards { border-bottom: 1px solid var(--line); }
+.awards article p + p { margin-top: 1rem; }
+.award-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: .75rem; }
+.award-list { list-style: none; margin: 1.5rem 0 0; padding: 0; }
+.award-list li, .education { display: flex; gap: 1.25rem; align-items: center; }
+.award-list li { border-top: 1px solid var(--line); padding-block: 1rem; }
+.award-list time { color: var(--accent); font-variant-numeric: tabular-nums; }
+.award-list p, .education p { font-size: .92rem; }
+.about p:not(.statement) + p { margin-top: 1rem; }
+.education { margin-top: 2rem; }
+.education img { flex: none; border-radius: .6rem; }
 .statement { margin-bottom: 1rem; color: var(--text); font-size: clamp(1.5rem, 3vw, 2.4rem); line-height: 1.17; letter-spacing: -0.037em; }
 .contact-links { display: flex; flex-wrap: wrap; align-items: center; padding: 0; margin: 0; gap: 0.35rem 1.5rem; list-style: none; }
 
@@ -361,7 +359,7 @@ html:has(#preview[open]) { overflow: hidden; }
   html { scroll-padding-top: 3.6rem; }
   .site-header { position: fixed; background: #050911f5; }
   .bar { min-height: 3.5rem; justify-content: flex-start; padding-right: 3.75rem; }
-  nav { width: 100%; justify-content: space-between; gap: .4rem; max-width: 22rem; }
+  nav { width: 100%; justify-content: space-between; gap: .4rem; max-width: 28rem; }
   nav a { font-size: clamp(.8rem, 3.6vw, .92rem); }
   .motion { top: .35rem; bottom: auto; right: var(--gutter); }
   .featured { scroll-margin-top: 0; }
@@ -390,6 +388,16 @@ html:has(#preview[open]) { overflow: hidden; }
   .scroll-cue { display: none; }
   .hero-bottom { min-height: 0; padding: 0; }
 }
+@media (max-width: 28rem) {
+  .bar { width: calc(100% - 1.5rem); padding-right: 3.25rem; }
+  .motion { right: .75rem; }
+  nav a { font-size: clamp(.75rem, 3.5vw, .91rem); }
+}
+@media (max-width: 22rem) {
+  .bar { width: calc(100% - 1rem); padding-right: 3.1rem; }
+  .motion { right: .5rem; }
+  .nav-resume span { display: none; }
+}
 @media (max-width: 27rem) {
   h1 { font-size: 13vw; }
   .hero-actions .button { padding-inline: .95rem; gap: .6rem; }
@@ -404,11 +412,8 @@ html:has(#preview[open]) { overflow: hidden; }
   .bar { min-height: 3.5rem; }
   .hero-copy { align-self: center; padding-block: .45rem; }
   .hero-copy p { line-height: 1.35; font-size: .95rem; max-width: 42vw; }
-  .hero-copy .hero-actions { gap: .4rem; }
   .hero::before { background: linear-gradient(90deg, var(--veil), transparent 62%); }
   #start-tour { min-height: 44px; }
-  .hero-actions .hero-links a::after { top: auto; bottom: 0; left: 100%; transform: none; }
-  .hero-links a:first-child::after { margin-left: 4rem; }
   .hero-copy p, .hero-copy .hero-actions { margin-top: .55rem; }
   .hero-bottom { display: none; }
   h1 { font-size: min(12vh, 8vw); }
@@ -427,12 +432,11 @@ html:has(#preview[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   html[data-flight] .evidence img { transition: transform .3s ease; }
   html[data-flight] .evidence a:is(:hover, :focus-visible) img { transform: scale(1.025); }
-  html[data-flight] :is(.hero-links a, #start-tour) { transition: transform .18s, background-color .18s, color .18s; }
-  html[data-flight] :is(.hero-links a, #start-tour):hover { transform: translateY(-2px); }
-  html[data-flight] :is(.hero-links a, #start-tour):active { transform: translateY(1px); }
+  html[data-flight] #start-tour { transition: transform .18s, background-color .18s, color .18s; }
+  html[data-flight] #start-tour:hover { transform: translateY(-2px); }
+  html[data-flight] #start-tour:active { transform: translateY(1px); }
   html[data-flight] .button, html[data-flight] .text-link, html[data-flight] nav a { transition: color .2s, background-color .2s, border-color .2s; }
   html[data-flight] .button svg { transition: transform .25s ease; }
-  html[data-flight] .button:hover svg { transform: translateY(3px); }
   html[data-flight] .scroll-cue svg { animation: descend 2.8s ease-in-out infinite; }
   @keyframes descend { 50% { transform: translateY(4px); } }
 }

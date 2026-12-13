@@ -597,26 +597,54 @@
     drawGlow(coreGlow, x, y, 9, 9, Math.sin(progress * Math.PI) * .84);
   }
 
-  function drawComet(x, y, length, angle) {
+  function drawComet(period, phase, direction, startY, drop, size) {
+    const progress = wrap(time / period + phase, 1);
+    const light = ease(0, .12, progress) * (1 - ease(.86, 1, progress));
+    if (!light) return;
+
+    // Sample earlier positions on the same arc so the wake follows the head
+    // through speed changes, including when the viewport is tall and narrow.
+    function position(t) {
+      const travel = .72 * t + .28 * t * t;
+      return {
+        x: width * (.5 + direction * (travel - .5) * 1.5),
+        y: height * (startY + drop * travel + .045 * Math.sin(Math.PI * t))
+      };
+    }
+    const head = position(progress);
+    const span = Math.min(.19, 195 / Math.hypot(width * 1.5, height * drop)) * size;
+    const end = position(progress - span);
+    const pulse = .5 + .3 * Math.sin(time * 3 + phase) + .2 * Math.sin(time * 7);
     context.save();
-    context.translate(x, y);
-    context.rotate(angle);
-    const tail = context.createLinearGradient(0, 0, length, 0);
-    tail.addColorStop(0, "#c8e4edb8");
-    tail.addColorStop(.16, "#81c9d478");
+    const tail = context.createLinearGradient(head.x, head.y, end.x, end.y);
+    tail.addColorStop(0, "#e1f6ff");
+    tail.addColorStop(.18, "#87dcf5a8");
     tail.addColorStop(1, "#58b3ce00");
     context.strokeStyle = tail;
-    for (let i = -7; i <= 7; i++) {
-      const bend = i * .012;
-      context.globalAlpha = i === 0 ? .87 : .12;
-      context.beginPath();
-      context.moveTo(0, 0);
-      context.quadraticCurveTo(length * .35, length * bend * .15, length, length * bend);
-      context.lineWidth = i === 0 ? 1.2 : 2.5;
-      context.stroke();
+    context.beginPath();
+    context.moveTo(head.x, head.y);
+    for (let i = 1; i <= 18; i++) {
+      const point = position(progress - span * i / 18);
+      context.lineTo(point.x, point.y);
+      const spread = i * size * (.45 + .1 * pulse);
+      drawGlow(blueGlow, point.x, point.y, spread * 2, spread * 2,
+        light * .27 * (1 - i / 18));
     }
-    drawGlow(blueGlow, 7, 0, 21, 10, .62);
-    drawGlow(coreGlow, 0, 0, 5, 5, .70);
+    context.globalAlpha = light * (.75 + .23 * pulse);
+    context.lineWidth = 1.4 * size;
+    context.stroke();
+
+    // Each fleck stays near its release point while the comet pulls ahead.
+    for (let i = 0; i < 16; i++) {
+      const age = wrap(progress / span + i / 16, 1);
+      const point = position(progress - span * age);
+      const drift = Math.sin(i * 2.4) * age * 13 * size;
+      drawGlow(coreGlow, point.x, point.y + drift, 1.7, 1.7,
+        light * .45 * Math.sin(Math.PI * age));
+    }
+    const radius = size * (13 + 6 * pulse);
+    drawGlow(blueGlow, head.x, head.y, radius, radius, light * .72);
+    drawGlow(coreGlow, head.x, head.y, 6 * size, 6 * size, light);
     context.restore();
   }
 
@@ -648,10 +676,8 @@
 
   function drawDeepSpace() {
     context.drawImage(deepSpace, 0, 0, width, height);
-    const first = wrap(time / 29 + .34, 1);
-    const second = wrap(time / 36 + .28, 1);
-    drawComet(width * mix(1.19, -.32, first), height * mix(.065, .34, first), Math.min(182, width * .31), -.42);
-    drawComet(width * mix(-.15, 1.32, second), height * mix(.77, .55, second), Math.min(98, width * .22), 2.74);
+    drawComet(13, .39, -1, .055, .34, 1);
+    drawComet(17, .33, 1, .78, -.31, .68);
     if (!paused) drawMeteor(time, 5.4, .14);
   }
 

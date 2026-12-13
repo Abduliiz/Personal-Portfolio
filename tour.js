@@ -57,10 +57,10 @@
     const length = (starts[index + 1] ?? duration) - starts[index];
     // Leave the last two seconds of the prologue clear for the dive.
     const exit = index === 1 && !still ? 1.9 : length;
-    const enter = ramp(age / .84);
+    const enter = ramp(age / (length < 4 ? .5 : .84));
     const fade = index === scenes.length - 1 ? 1 : ramp((exit - age) / .5);
     scene.style.opacity = readable ? 1 : Math.min(.14 + enter, fade);
-    const delay = index === 0 ? 2.2 : index === 2 ? 1.15 : .3;
+    const delay = index === 0 ? 2.2 : .3;
     scene.style.setProperty('--reveal', readable ? 1 : ramp((age - delay) / .85));
     scene.style.setProperty('--lift', readable ? '0px' : (1 - enter) ** 3 * 24 + 'px');
     scene.style.setProperty('--zoom', still ? 1 : .96 + .1 * age / length);
@@ -132,7 +132,7 @@
   function jump(direction) {
     const index = Math.max(0, Math.min(scenes.length - 1, current + direction));
     // While paused, land on the fully revealed text, ahead of the fade.
-    const preview = index === 0 ? 3.1 : index === 1 ? 1 : 2.1;
+    const preview = Math.min(2.1, ((starts[index + 1] ?? duration) - starts[index]) / 2);
     seek(starts[index] + (playing ? .05 : preview));
   }
 

@@ -23,10 +23,11 @@
   <header class="site-header">
     <div class="wrap bar">
       <nav aria-label="Main navigation">
-        <a href="#work">Work</a>
+        <a href="#work">Projects</a>
         <a href="#experience">Experience</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
+        <a class="nav-resume" href="assets/Abdulrahman-Al-Odat-Resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">Résumé <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -35,20 +36,12 @@
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <h1 id="intro">Abdulrahman<br>Al Odat</h1>
-          <p>I study computer science at UBC and build mobile apps, automation tools, and machine learning models.</p>
+          <p>I study computer science at UBC and build mobile apps, backend systems, full-stack applications, automation tools, and machine learning models.</p>
           <div class="hero-actions">
             <button id="start-tour" hidden class="button" type="button" aria-haspopup="dialog">
               <svg width="15" height="16" viewBox="0 0 15 16" aria-hidden="true"><path d="M2 2v12l11-6z"/></svg>
               Start guided tour <span>1:04</span>
             </button>
-            <div class="hero-links">
-              <a href="#work" aria-label="View projects">
-                <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
-              </a>
-              <a href="assets/Abdulrahman-Al-Odat-Resume.pdf" aria-label="Résumé (PDF)">
-                <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h6"/></svg>
-              </a>
-            </div>
           </div>
         </div>
         <div class="hero-bottom">
@@ -137,12 +130,42 @@
       </div>
     </section>
 
+    <section class="awards section" id="awards" aria-labelledby="awards-title">
+      <div class="wrap section-grid">
+        <h2 id="awards-title">Awards &amp;<br>press</h2>
+        <div>
+          <article>
+            <h3>TD Scholarship for Community Leadership</h3>
+            <p class="meta">2022 · One of 20 recipients across Canada</p>
+            <p>Drawing on my family’s experience settling in Canada, I worked with friends to build <strong>WelcomeToVan.ca</strong> to help newcomers in Vancouver find language classes, health care and settlement services.</p>
+            <p>Global News featured our website and the work that earned me the TD scholarship, worth up to $70,000.</p>
+            <div class="award-links">
+              <a class="text-link" href="https://globalnews.ca/video/8979409/teen-scholarship-winner-creates-website-to-help-new-refugees-in-bc/">Watch on Global News ↗</a>
+              <a class="text-link" href="https://www.td.com/ca/en/about-td/community-giving/community-leadership-scholarship-for-canadians#accordion-96a5283730-item-3d3c53745b:~:text=Midhaa%20Ahmed-,Abdulrahman%20Al%20Odat,-Hudson%20Arbour">View TD’s recipient list ↗</a>
+            </div>
+          </article>
+          <ul class="award-list" aria-label="Other awards">
+            <li><time>2024</time><div>TELUS Student Bursary Award<p>TELUS Friendly Future Foundation</p></div></li>
+            <li><time>2023</time><div>Taiga Galli Memorial Refugee Award<p>Teal Charitable Foundation</p></div></li>
+            <li><time>2022</time><div>Gold Service Award<p>Britannia Secondary School</p></div></li>
+            <li><time>2022</time><div>Peter Mackenzie Memorial Award<p>The Cinderella Project</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section class="about section" id="about">
       <div class="wrap section-grid">
         <h2>About me</h2>
         <div>
-          <p class="statement">My favorite part of building software is finding out what people do with it.</p>
-          <p>I study computer science at the University of British Columbia and lead the team behind Salatak. I like hearing where people get stuck and using that feedback to decide what to fix next.</p>
+          <p class="statement">Turning an idea in my head into something someone else can use still feels like magic.</p>
+          <p>I want to build software that makes everyday life easier for millions of people. Right now, I lead the team behind Salatak. One of my favorite parts of the job is hearing where someone got stuck and figuring out together how to make it easier for the next person.</p>
+          <p>I’m happiest working with other people. I love meeting someone new and learning how they see things. My friends count on me to show up when they need a hand or talk things through when they’re facing a tough decision.</p>
+          <p>Outside of coding, you’ll usually find me at the gym, out on a hike, or around a table with friends, a board game and good food.</p>
+          <div class="education">
+            <img src="assets/ubc.png" width="64" height="64" alt="" loading="lazy">
+            <div>University of British Columbia<p>BSc in Computer Science · In progress</p></div>
+          </div>
         </div>
       </div>
     </section>
@@ -187,7 +210,10 @@
       </section>
       <section data-at="10" data-label="Welcome" class="scene title-shot" hidden>
         <h2>Welcome to<br><em>my universe.</em></h2>
-        <p>I’m Abdulrahman Al Odat. I study computer science at UBC in Vancouver.</p>
+      </section>
+      <section data-at="12.5" data-label="Introduction" class="scene title-shot introduction" hidden>
+        <h2>Abdulrahman<br><em>Al Odat</em></h2>
+        <p>UBC computer science student and founder of Salatak.</p>
       </section>
       <section data-at="16" data-label="Selected work" class="scene split prayer" hidden>
         <div>
@@ -241,11 +267,11 @@
         <div class="shot stat savings"><strong>$217,950+</strong>annual provisioning savings</div>
       </section>
       <section data-at="56" data-label="Contact" class="scene title-shot finale" hidden>
-        <h2>What could we<br><em>build together?</em></h2>
-        <p>I love building software that gives people time back.</p>
+        <h2>Thanks for exploring<br><em>my universe.</em></h2>
+        <p>I’m always open to conversations about software engineering, new opportunities, and interesting problems.</p>
         <div class="end-links">
           <a class="button" href="https://linkedin.com/in/alodat-abdulrahman" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
-          <a href="#work">Browse projects</a>
+          <a href="assets/Abdulrahman-Al-Odat-Resume.pdf" target="_blank" rel="noopener">View résumé <span aria-hidden="true">↗</span></a>
         </div>
       </section>
     </div>
